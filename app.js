@@ -1,5 +1,5 @@
 (()=>{
-  const BOOKING_URLS={all:"https://www.booking.com/hotel/ec/palmar-del-rio-gran.es-mx.html",gran:"https://www.booking.com/hotel/ec/palmar-del-rio-gran.es-mx.html"};
+  const RESERVATION_URLS={all:"https://migranhotel-reservas.web.app/palmar-del-rio-premium",gran:"https://migranhotel-reservas.web.app/palmar-del-rio-premium"};
   const header=document.querySelector("[data-header]");
   const toggle=document.querySelector("[data-menu-toggle]");
   const menu=document.querySelector("[data-menu]");
@@ -10,7 +10,7 @@
   document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu()});
   const updateHeader=()=>header?.classList.toggle("is-scrolled",window.scrollY>24);
   updateHeader();window.addEventListener("scroll",updateHeader,{passive:true});
-  document.querySelectorAll("[data-booking]").forEach(link=>{const property=link.dataset.booking||"all";link.setAttribute("href",BOOKING_URLS[property]||BOOKING_URLS.all);link.addEventListener("click",()=>track("click_booking",{property,link_text:link.textContent.trim()}))});
+  document.querySelectorAll("[data-reservation]").forEach(link=>{const property=link.dataset.reservation||"all";link.setAttribute("href",RESERVATION_URLS[property]||RESERVATION_URLS.all);link.addEventListener("click",()=>track("click_direct_reservation",{property,link_text:link.textContent.trim()}))});
   document.querySelectorAll("[data-whatsapp]").forEach(link=>link.addEventListener("click",()=>track("click_whatsapp",{link_text:link.textContent.trim()})));
   document.querySelectorAll("[data-call]").forEach(link=>link.addEventListener("click",()=>track("click_call")));
   document.querySelectorAll("[data-directions]").forEach(link=>link.addEventListener("click",()=>track("click_directions")));
@@ -22,7 +22,7 @@
     const data=new FormData(contactForm);
     const hotels=data.getAll("hotel");
     const subject="Consulta desde hotelespalmardelrio.com";
-    const body=["Nombre: "+data.get("name"),"Correo: "+data.get("email"),"Hotel: "+(hotels.length?hotels.join(", "):"Gran Hotel Palmar del Río"),"","Mensaje:",""+data.get("message")].join("\n");
+    const body=["Nombre: "+data.get("name"),"Correo: "+data.get("email"),"Hotel: "+(hotels.length?hotels.join(", "):"Hotel Palmar del Río Premium"),"","Mensaje:",""+data.get("message")].join("\n");
     const status=contactForm.querySelector("[data-form-status]");
     if(status)status.textContent="Abriendo tu aplicación de correo…";
     track("submit_contact",{hotels:hotels.join("|")||"unspecified"});
