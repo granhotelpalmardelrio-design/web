@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/hotel-palmar-del-rio-premium",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:www\\.)?hotelespalmardelrio\\.com$"
+        }
+      ],
+      "destination": "https://hotelpalmardelrio.com/gran-hotel.html",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?:www\\.)?hotelespalmardelrio\\.com$"
+        }
+      ],
+      "destination": "https://hotelpalmardelrio.com/",
+      "permanent": true
+    }
+  ]
+}
